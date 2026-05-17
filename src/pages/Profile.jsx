@@ -39,24 +39,25 @@ function Profile() {
   }
 
   const handleDelete = async (id) => {
-    try {
-      const res = await fetch(`http://127.0.0.1:5000/${id}`, {
-        method: "DELETE"
-      })
+  try {
+    const res = await fetch(`http://127.0.0.1:5000/course/${id}`, {
+      method: "DELETE"
+    })
 
-      const data = await res.json()
-
-      if (!res.ok) {
-        alert(data.error || "Failed to delete course")
-        return
-      }
-
-      setCourses((prev) => prev.filter((course) => course.id !== id))
-    } catch (error) {
-      console.error("DELETE COURSE ERROR:", error)
-      alert("Error deleting course")
+    if (!res.ok) {
+      throw new Error("Delete failed")
     }
+
+    alert("Course deleted")
+
+    // refresh courses
+    setCourses(courses.filter(c => c.id !== id))
+
+  } catch (err) {
+    console.error(err)
+    alert("Error deleting course")
   }
+}
 
   const getProgressPercent = (course) => {
     const progress = course.progress || {}
